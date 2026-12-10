@@ -187,8 +187,8 @@ export const privacyInstruction =
  * ------------------------------------------------------------------ */
 
 /**
- * Class catalog mirror used only for cross-links. Canonical pages live on
- * gladiators.nyc at /classes/[slug].
+ * Class catalog mirror used only for cross-links. Booking for every
+ * class lives at gladiators.nyc/book-online.
  */
 export type ClassCard = {
   slug: string;
@@ -200,7 +200,7 @@ export type ClassCard = {
   details?: string;
   /** Session-table slug/class_type filter on gladiators.nyc. */
   bookingSlug: string;
-  /** Canonical per-class marketing route on gladiators.nyc. */
+  /** Booking page on gladiators.nyc. */
   bookHref: string;
 };
 
@@ -212,7 +212,7 @@ export const classes: ClassCard[] = [
     duration: "Duration Varies",
     tagline: undefined, // detail page falls back to bootcampBlurb
     bookingSlug: "bootcamp",
-    bookHref: `${GLADIATORS_URL}/classes/gladiator-bootcamp`,
+    bookHref: BOOK_HREF,
   },
   {
     slug: "gladiator-armored-practice",
@@ -222,7 +222,7 @@ export const classes: ClassCard[] = [
     details:
       "Advanced, full-contact armored practice with steel weapons for experienced fighters, with space for teens and children to spectate. Protective armor required; instructors run the floor.",
     bookingSlug: "armored-practice",
-    bookHref: `${GLADIATORS_URL}/classes/gladiator-armored-practice`,
+    bookHref: BOOK_HREF,
   },
   {
     slug: "womens-medieval-combat-fitness",
@@ -233,7 +233,7 @@ export const classes: ClassCard[] = [
     details:
       "A women's medieval combat and fitness class built around strength, skill, and sisterhood. Beginners welcome; all equipment provided.",
     bookingSlug: "womens-combat",
-    bookHref: `${GLADIATORS_URL}/classes/womens-medieval-combat-fitness`,
+    bookHref: BOOK_HREF,
   },
   {
     slug: "womens-premium-combat-midtown",
@@ -244,7 +244,7 @@ export const classes: ClassCard[] = [
     details:
       "Combat, conditioning, and community for women in a Midtown studio. Same free program, a second location.",
     bookingSlug: "womens-midtown",
-    bookHref: `${GLADIATORS_URL}/classes/womens-premium-combat-midtown`,
+    bookHref: BOOK_HREF,
   },
   {
     slug: "military-veterans-combat-training",
@@ -256,7 +256,7 @@ export const classes: ClassCard[] = [
     details:
       "A class exclusively for U.S. Military Veterans, sponsored by the Department of Veterans Services. Camaraderie, fitness, and full-contact combat in a veteran-only space.",
     bookingSlug: "veterans",
-    bookHref: `${GLADIATORS_URL}/classes/military-veterans-combat-training`,
+    bookHref: BOOK_HREF,
   },
   {
     slug: "medieval-combat-fundamentals",
@@ -267,7 +267,7 @@ export const classes: ClassCard[] = [
     details:
       "Step into the world of historical martial arts. Fundamentals covers stance, footwork, and weapon basics for every level, no experience needed.",
     bookingSlug: "fundamentals",
-    bookHref: `${GLADIATORS_URL}/classes/medieval-combat-fundamentals`,
+    bookHref: BOOK_HREF,
   },
 ];
 

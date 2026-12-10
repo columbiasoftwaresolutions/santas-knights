@@ -6,6 +6,7 @@ import { R } from "@/components/redesign/Reveal";
 import { RedesignShell, Wrap } from "@/components/redesign/RedesignShell";
 import { HandArrow } from "@/components/redesign/HandArrow";
 import {
+  BOOK_HREF,
   founder,
   links,
   org,
@@ -67,17 +68,6 @@ function SponsorPass({ clone = false }: { clone?: boolean }) {
     </ul>
   );
 }
-
-/** Class list rows. `programs` carries the short names; the hrefs are the
- *  canonical per-class pages on gladiators.nyc, matched by position. */
-const classHrefs = [
-  "gladiator-bootcamp",
-  "gladiator-armored-practice",
-  "womens-medieval-combat-fitness",
-  "womens-premium-combat-midtown",
-  "military-veterans-combat-training",
-  "medieval-combat-fundamentals",
-];
 
 export default function AboutPage() {
   return (
@@ -310,10 +300,10 @@ export default function AboutPage() {
             </div>
             <R delay={120}>
               <div className="classlist">
-                {programs.map((program, index) => (
+                {programs.map((program) => (
                   <a
                     key={program.name}
-                    href={`https://gladiators.nyc/classes/${classHrefs[index]}`}
+                    href={BOOK_HREF}
                   >
                     <strong>{program.name}</strong>
                     <span>{program.audience}</span>

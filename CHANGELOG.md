@@ -159,3 +159,9 @@ Record before the first Track B (Wix-mirrored) change, so engagement shifts are 
 | Top landing pages | _TBD_ | | GA4 |
 | Active Google Ads destinations | _TBD_ | | Google Ads |
 | Core Web Vitals / Lighthouse | _TBD_ | | PageSpeed / Lighthouse |
+
+## 2026-12
+
+| Date | Change | Where | Type | Impact (SEO / Ads / Analytics / UX) | Owner | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-09 | Point every Gladiators class link, including individual classes and the `/training` + `/training/[slug]` redirects, at `gladiators.nyc/book-online` instead of `/classes` | Beta | Content | UX: class links no longer land on 404s; individual classes all open the same booking page · SEO/Ads/Analytics: none — beta is noindex | CSS | General links shipped in `5c91697`; individual class links follow |
