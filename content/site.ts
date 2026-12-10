@@ -44,10 +44,10 @@ export const INDEXABLE = false;
 // the 501(c)(3) domain. Same Supabase backend — one login works on both.
 export const GLADIATORS_URL = process.env.NEXT_PUBLIC_GLADIATORS_URL || "https://gladiators.nyc";
 // Gladiators NYC class marketing and booking live on the training site.
-export const TRAINING_HREF = `${GLADIATORS_URL}/classes`;
+export const TRAINING_HREF = `${GLADIATORS_URL}/book-online`;
 export const GLADIATORS_HREF = TRAINING_HREF;
-/** Class booking (session picker). Deep-link a class type with `?type=<slug>`. */
-export const BOOK_HREF = `${GLADIATORS_URL}/classes`;
+/** Class booking (session picker). */
+export const BOOK_HREF = `${GLADIATORS_URL}/book-online`;
 /** Participant dashboard — XP, rank, registrations. */
 export const DASHBOARD_HREF = `${GLADIATORS_URL}/dashboard`;
 /** Members-only training video library. */
