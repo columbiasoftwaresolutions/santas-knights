@@ -33,11 +33,11 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.santask
  * two can never disagree — which is the failure mode that lets a beta compete
  * with the live Wix site, or lets a launched site stay invisible.
  *
- * Stays `false` until the coordinated public cutover (ROLLOUT.md). Flip it in a
+ * `true` since the public cutover (2026-12-10). If it ever changes, do it in a
  * commit, with a CHANGELOG entry and a heads-up to Nicolas — never quietly via
  * an env var. The rest of the cutover checklist is in SEO-PARITY.md §6.
  */
-export const INDEXABLE = false;
+export const INDEXABLE = true;
 
 // The OPERATIONAL + commercial companion site on gladiators.nyc: booking,
 // waivers, dashboards, training videos, and the Shop + Armory, all kept off

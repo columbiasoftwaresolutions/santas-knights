@@ -151,6 +151,7 @@ Copy this row to add an entry:
 | Date | Change | Where | Type | Impact (SEO / Ads / Analytics / UX) | Owner | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-09 | Point every Gladiators class link, including individual classes and the `/training` + `/training/[slug]` redirects, at `gladiators.nyc/book-online` instead of `/classes` | Beta | Content | UX: class links no longer land on 404s; individual classes all open the same booking page · SEO/Ads/Analytics: none — beta is noindex | CSS | General links shipped in `5c91697`; individual class links follow |
+| 2026-12-10 | Opened the site to search engines: `INDEXABLE` set to `true` in `content/site.ts`, flipping the sitewide robots meta tag to `index, follow` and `robots.txt` from a blanket disallow to allow (admin still blocked, sitemap now listed) | New | SEO | SEO: public pages can now be crawled and indexed · Ads: none · Analytics: GTM would load if `NEXT_PUBLIC_GTM_ID` is set in Vercel · UX: none | CSS | Needs a heads-up to Nicolas; submit the sitemap and request indexing in Search Console |
 
 ---
 
