@@ -152,6 +152,7 @@ Copy this row to add an entry:
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-09 | Point every Gladiators class link, including individual classes and the `/training` + `/training/[slug]` redirects, at `gladiators.nyc/book-online` instead of `/classes` | Beta | Content | UX: class links no longer land on 404s; individual classes all open the same booking page · SEO/Ads/Analytics: none — beta is noindex | CSS | General links shipped in `5c91697`; individual class links follow |
 | 2026-12-10 | Opened the site to search engines: `INDEXABLE` set to `true` in `content/site.ts`, flipping the sitewide robots meta tag to `index, follow` and `robots.txt` from a blanket disallow to allow (admin still blocked, sitemap now listed) | New | SEO | SEO: public pages can now be crawled and indexed · Ads: none · Analytics: GTM would load if `NEXT_PUBLIC_GTM_ID` is set in Vercel · UX: none | CSS | Needs a heads-up to Nicolas; submit the sitemap and request indexing in Search Console |
+| 2026-12-12 | Password change for every account: a Profile page with old / new / confirm fields at `/members/profile` (linked from the members bar) and `/admin/profile` (new admin tab). It checks the old password, then updates it in Supabase and signs out other sessions; admin form styles moved to `components/admin/fields.ts` | New | Feature | SEO: none, pages are noindex · Ads: none · Analytics: none · UX: members and admins can change their own password; it is shared with gladiators.nyc | CSS | Matching pages ship on gladiators.nyc |
 
 ---
 

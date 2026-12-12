@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { HandArrow } from "@/components/redesign/HandArrow";
 import { Mark } from "@/components/redesign/Mark";
@@ -151,6 +152,9 @@ export default async function AccountPage() {
               </a>
             )}
             <b>{user.email ?? "Signed in"}</b>
+            <Link className="tlink acct-tlink-quiet" href="/members/profile">
+              Profile
+            </Link>
             <form action={signOutAction}>
               <button className="tlink acct-tlink-quiet" type="submit">
                 Sign out
