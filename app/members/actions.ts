@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import { validateAdultDob } from "@/lib/dob";
 
 export type AuthState = { error?: string };
 
@@ -14,24 +15,6 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function safeNext(next: unknown): string {
   const n = typeof next === "string" ? next : "";
   return n.startsWith("/") && !n.startsWith("//") ? n : "/members";
-}
-
-/**
- * Validate a `YYYY-MM-01` date of birth and enforce the 18-or-older gate.
- * Eligibility is the 1st of the birth month + 18 years (e.g. born July 2002 →
- * eligible from 2020-07-01). Returns an error string, or null when valid.
- */
-function validateAdultDob(dob: string): string | null {
-  const m = /^(\d{4})-(\d{2})-\d{2}$/.exec(dob);
-  if (!m) return "Please select your birth month and year.";
-  const year = Number(m[1]);
-  const month = Number(m[2]);
-  if (month < 1 || month > 12) return "Please select a valid birth month.";
-  const eligible = new Date(year + 18, month - 1, 1);
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  if (eligible > today) return "You must be 18 or older to create an account.";
-  return null;
 }
 
 /**

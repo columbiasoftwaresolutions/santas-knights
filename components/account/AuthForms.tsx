@@ -3,6 +3,7 @@
 import { useActionState, useState, type FormEvent } from "react";
 import { SelectMenu, type SelectOption } from "@/components/ui/SelectMenu";
 import { cn } from "@/lib/cn";
+import { BIRTH_MONTHS, BIRTH_YEARS, isAdult } from "@/lib/dob";
 import {
   registerAccount,
   signInWithPasswordAction,
@@ -11,26 +12,8 @@ import {
 
 const initial: AuthState = {};
 
-const MONTHS: SelectOption[] = Array.from({ length: 12 }, (_, i) => {
-  const value = String(i + 1).padStart(2, "0");
-  return { value, label: value };
-});
-
-const CURRENT_YEAR = new Date().getFullYear();
-const YEARS: SelectOption[] = Array.from({ length: 100 }, (_, i) => {
-  const y = String(CURRENT_YEAR - i);
-  return { value: y, label: y };
-});
-
-/** The 1st of the birth month + 18 years must fall on or before today.
- *  (e.g. born July 2002 → eligible from 2002-07-01 + 18y = 2020-07-01.) */
-function isAdult(year: string, month: string): boolean {
-  if (!year || !month) return false;
-  const eligible = new Date(Number(year) + 18, Number(month) - 1, 1);
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  return eligible <= today;
-}
+const MONTHS: SelectOption[] = BIRTH_MONTHS.map((m) => ({ value: m, label: m }));
+const YEARS: SelectOption[] = BIRTH_YEARS.map((y) => ({ value: y, label: y }));
 
 /** Server-side failure: a red rule and a sentence, not a filled panel. */
 function ErrorBox({ message }: { message?: string }) {

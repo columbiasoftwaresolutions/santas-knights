@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { DetailsForm } from "@/components/account/DetailsForm";
 import { PasswordForm } from "@/components/account/PasswordForm";
 import { RedesignShell, Wrap } from "@/components/redesign/RedesignShell";
 import { getCurrentUser } from "@/lib/auth";
+import { getProfileDetails } from "@/lib/profile";
 
 export const metadata: Metadata = {
   title: "Profile",
@@ -15,6 +17,7 @@ export default async function ProfilePage() {
   const user = await getCurrentUser();
   if (!user) redirect(`/login?next=${encodeURIComponent("/members/profile")}`);
   if (user.role === "admin") redirect("/admin/profile");
+  const details = await getProfileDetails();
 
   return (
     <RedesignShell>
@@ -29,7 +32,10 @@ export default async function ProfilePage() {
           </div>
         </div>
         <div style={{ paddingBottom: "clamp(56px, 8vw, 110px)" }}>
-          <PasswordForm email={user.email} look="paper" />
+          <div className="flex flex-col gap-14">
+            {details && <DetailsForm details={details} look="paper" />}
+            <PasswordForm email={user.email} look="paper" />
+          </div>
         </div>
       </Wrap>
     </RedesignShell>
